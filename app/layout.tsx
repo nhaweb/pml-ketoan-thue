@@ -1,25 +1,41 @@
 import { Analytics } from '@vercel/analytics/next'
+import { Be_Vietnam_Pro } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ['vietnamese', 'latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-be-vietnam-pro',
+})
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://thue-hub.vercel.app'),
   title: 'An Tín Tax | Kế toán thuế trọn gói cho doanh nghiệp',
-  description: 'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam. Ước tính phí, tra cứu hồ sơ và nhận tư vấn phù hợp.',
+  description: 'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam. Ước tính phí, tra cứu thông tin minh họa và yêu cầu tư vấn phù hợp.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'vi_VN',
+    url: '/',
+    title: 'An Tín Tax | Kế toán thuế trọn gói cho doanh nghiệp',
+    description: 'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam.',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'An Tín Tax — Kế toán thuế trọn gói' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'An Tín Tax | Kế toán thuế trọn gói cho doanh nghiệp',
+    description: 'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam.',
+    images: ['/opengraph-image'],
+  },
+  robots: { index: true, follow: true },
   generator: 'v0.app',
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
     apple: '/apple-icon.png',
   },
@@ -30,14 +46,10 @@ export const viewport: Viewport = {
   themeColor: '#ffffff',
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi">
-      <body className="antialiased">
+      <body className={`${beVietnamPro.variable} antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
