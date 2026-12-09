@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Be_Vietnam_Pro } from 'next/font/google'
+import { Be_Vietnam_Pro, Noto_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
+import { siteConfig } from '@/lib/site-config'
 import './globals.css'
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -10,8 +11,15 @@ const beVietnamPro = Be_Vietnam_Pro({
   variable: '--font-be-vietnam-pro',
 })
 
+const notoSans = Noto_Sans({
+  subsets: ['vietnamese', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-noto-sans',
+})
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://thue-hub.vercel.app'),
+  metadataBase: new URL(siteConfig.siteUrl),
   title: 'An Tín Tax | Kế toán thuế trọn gói cho doanh nghiệp',
   description: 'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam. Ước tính phí, tra cứu thông tin minh họa và yêu cầu tư vấn phù hợp.',
   alternates: { canonical: '/' },
@@ -49,7 +57,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi">
-      <body className={`${beVietnamPro.variable} antialiased`}>
+      <body className={`${beVietnamPro.variable} ${notoSans.variable} antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

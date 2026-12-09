@@ -1,0 +1,16 @@
+export const siteConfig = {
+  brandName: 'An Tín Tax',
+  legalName: 'Công ty TNHH Tư vấn Thuế & Kế toán An Tín',
+  taxId: '0318456789',
+  licenseNumber: 'GCN ĐLT số 1245/GP-ĐLT',
+  address: 'Tầng 5, 128 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh',
+  mapsUrl: 'https://maps.google.com/?q=128+Nguyen+Thi+Minh+Khai+Quan+3+TP+Ho+Chi+Minh',
+  phoneDisplay: '1900 633 668',
+  phoneHref: 'tel:1900633668',
+  zaloHref: 'https://zalo.me/1900633668',
+  email: 'hello@antin.tax',
+  emailHref: 'mailto:hello@antin.tax',
+  openingHours: 'Mo-Fr 08:00-17:30',
+  openingHoursDisplay: 'Thứ 2–Thứ 6 · 08:00–17:30',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://thue-hub.vercel.app',
+} as const
