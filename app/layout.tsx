@@ -1,7 +1,10 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Be_Vietnam_Pro, Noto_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
-import { siteConfig } from '@/lib/site-config'
+import { Be_Vietnam_Pro, Noto_Sans } from 'next/font/google'
+import { CookieNotice } from '@/components/cookie-notice'
+import { FloatingCta } from '@/components/floating-cta'
+import { site } from '@/content/site'
+import { absoluteUrl, getBaseUrl } from '@/lib/seo'
 import './globals.css'
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -18,27 +21,39 @@ const notoSans = Noto_Sans({
   variable: '--font-noto-sans',
 })
 
+const isPreviewOrDev =
+  Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production'
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
-  title: 'An Tín Tax | Kế toán thuế trọn gói cho doanh nghiệp',
-  description: 'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam. Ước tính phí, tra cứu thông tin minh họa và yêu cầu tư vấn phù hợp.',
+  metadataBase: new URL(getBaseUrl()),
+  title: `${site.brand} | ${site.tagline}`,
+  description:
+    'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam. Ước tính phí, lịch nộp tờ khai và yêu cầu tư vấn phù hợp.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'vi_VN',
-    url: '/',
-    title: 'An Tín Tax | Kế toán thuế trọn gói cho doanh nghiệp',
-    description: 'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'An Tín Tax — Kế toán thuế trọn gói' }],
+    url: absoluteUrl('/'),
+    title: `${site.brand} | ${site.tagline}`,
+    description:
+      'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam.',
+    images: [
+      {
+        url: absoluteUrl('/opengraph-image'),
+        width: 1200,
+        height: 630,
+        alt: `${site.brand} — ${site.tagline}`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'An Tín Tax | Kế toán thuế trọn gói cho doanh nghiệp',
-    description: 'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam.',
-    images: ['/opengraph-image'],
+    title: `${site.brand} | ${site.tagline}`,
+    description:
+      'Giải pháp kế toán thuế minh bạch cho doanh nghiệp và hộ kinh doanh Việt Nam.',
+    images: [absoluteUrl('/opengraph-image')],
   },
-  robots: { index: true, follow: true },
-  generator: 'v0.app',
+  robots: isPreviewOrDev ? { index: false, follow: false } : { index: true, follow: true },
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
@@ -57,8 +72,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi">
-      <body className={`${beVietnamPro.variable} ${notoSans.variable} antialiased`}>
+      <body
+        className={`${beVietnamPro.variable} ${notoSans.variable} pb-14 antialiased md:pb-0`}
+      >
         {children}
+        <FloatingCta />
+        <CookieNotice gaId={process.env.NEXT_PUBLIC_GA_ID} />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

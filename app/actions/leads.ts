@@ -1,6 +1,11 @@
-"use server"
+'use server'
 
-export type LeadFieldErrors = Partial<Record<"name" | "phone" | "need", string>>
+import { dispatchLead } from '@/lib/leads/dispatch'
+import type { ServiceKey } from '@/lib/types'
+
+export type LeadFieldErrors = Partial<
+  Record<'fullName' | 'phone' | 'service' | 'consent' | 'email', string>
+>
 
 export interface LeadSubmissionResult {
   ok: boolean
@@ -8,49 +13,22 @@ export interface LeadSubmissionResult {
   errors?: LeadFieldErrors
 }
 
-const PHONE_RE = /^[0-9+().\s-]{9,16}$/
-
 export async function submitLead(formData: FormData): Promise<LeadSubmissionResult> {
-  const name = String(formData.get("name") ?? "").trim()
-  const phone = String(formData.get("phone") ?? "").trim()
-  const company = String(formData.get("company") ?? "").trim()
-  const need = String(formData.get("need") ?? "").trim()
-
-  const errors: LeadFieldErrors = {}
-  if (!name) {
-    errors.name = "Vui lòng nhập họ và tên."
+  const payload = {
+    fullName: String(formData.get('fullName') ?? formData.get('name') ?? ''),
+    phone: String(formData.get('phone') ?? ''),
+    email: String(formData.get('email') ?? ''),
+    taxCodeOrCompany: String(formData.get('taxCodeOrCompany') ?? formData.get('company') ?? ''),
+    service: (String(formData.get('service') ?? formData.get('need') ?? 'ke-toan-tron-goi') ||
+      'ke-toan-tron-goi') as ServiceKey,
+    consent: formData.get('consent') === 'on' || formData.get('consent') === 'true',
+    source: { page: '/' },
   }
 
-  const digitsOnly = phone.replace(/\D/g, "")
-  if (!phone) {
-    errors.phone = "Vui lòng nhập số điện thoại hoặc Zalo."
-  } else if (!PHONE_RE.test(phone) || digitsOnly.length < 9 || digitsOnly.length > 12) {
-    errors.phone = "Số điện thoại chưa đúng định dạng (9–12 chữ số)."
-  }
-
-  if (!need) {
-    errors.need = "Vui lòng chọn nhu cầu dịch vụ."
-  }
-
-  if (Object.keys(errors).length > 0) {
-    return {
-      ok: false,
-      message: "Vui lòng kiểm tra lại các thông tin bắt buộc.",
-      errors,
-    }
-  }
-
-  // Log validated lead payload on the server; replace with CRM/email webhook in production.
-  console.info("[AnTinTax][Lead]", {
-    name,
-    phone,
-    company: company || "(chưa cung cấp)",
-    need,
-    receivedAt: new Date().toISOString(),
-  })
-
+  const res = await dispatchLead(payload)
   return {
-    ok: true,
-    message: "Đã tiếp nhận yêu cầu tư vấn. Chuyên viên An Tín Tax sẽ liên hệ trong giờ làm việc (Thứ 2–Thứ 6, 08:00–17:30).",
+    ok: res.ok,
+    message: res.message,
+    errors: res.fieldErrors as LeadFieldErrors | undefined,
   }
 }
