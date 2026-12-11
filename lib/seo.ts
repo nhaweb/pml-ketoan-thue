@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 export function getBaseUrl(): string {
   const envUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -18,4 +20,39 @@ export function absoluteUrl(path: string): string {
   const base = getBaseUrl()
   const normalized = path.startsWith('/') ? path : `/${path}`
   return `${base}${normalized}`
+}
+
+export function createPageMetadata({
+  title,
+  description,
+  path,
+  noIndex = false,
+}: {
+  title: string
+  description: string
+  path: string
+  noIndex?: boolean
+}): Metadata {
+  const url = absoluteUrl(path)
+  const ogImage = absoluteUrl('/opengraph-image')
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: 'website',
+      locale: 'vi_VN',
+      url,
+      title,
+      description,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
+    },
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
+  }
 }

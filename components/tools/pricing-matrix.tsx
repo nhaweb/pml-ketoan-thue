@@ -12,26 +12,28 @@ import {
   inclusions,
   paymentTerms,
   planPeriodDiscount,
+  PRICING_SECTORS,
   PRICING_UPDATED_AT,
   priceNote,
   surcharges,
+  type PricingSectorKey,
 } from '@/content/pricing'
 import { formatMoney } from '@/lib/format'
 import type { ServiceKey } from '@/lib/types'
 
 export function PricingPageClient() {
   const [annual, setAnnual] = useState(false)
-  const [sectorTab, setSectorTab] = useState<'dichvu_thuongmai' | 'xaydung_sanxuat'>(
-    'dichvu_thuongmai',
-  )
+  const [sectorTab, setSectorTab] = useState<PricingSectorKey>('thuongMai')
 
   function prefillLead(service: ServiceKey, companySize?: string, summary?: string) {
+    const sectorLabel = PRICING_SECTORS.find((s) => s.key === sectorTab)?.label ?? 'Thương mại'
     window.dispatchEvent(
-      new CustomEvent('antin:estimator', {
+      new CustomEvent('pml:estimator', {
         detail: {
-          sector: sectorTab === 'dichvu_thuongmai' ? 'Dịch vụ & Thương mại' : 'Xây dựng & Sản xuất',
+          sector: sectorLabel,
           invoices: 0,
           fee: 0,
+          isAccountingFee: false,
           service,
           companySize,
           summary,
@@ -144,33 +146,21 @@ export function PricingPageClient() {
               Tham khảo theo số hóa đơn phát sinh hàng tháng (chưa bao gồm VAT).
             </p>
           </div>
-          <div role="tablist" className="inline-flex rounded-xl bg-slate-100 p-1">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={sectorTab === 'dichvu_thuongmai'}
-              onClick={() => setSectorTab('dichvu_thuongmai')}
-              className={`min-h-11 cursor-pointer rounded-lg px-4 text-xs font-bold ${
-                sectorTab === 'dichvu_thuongmai'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'text-slate-700'
-              }`}
-            >
-              Dịch vụ &amp; Thương mại
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={sectorTab === 'xaydung_sanxuat'}
-              onClick={() => setSectorTab('xaydung_sanxuat')}
-              className={`min-h-11 cursor-pointer rounded-lg px-4 text-xs font-bold ${
-                sectorTab === 'xaydung_sanxuat'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'text-slate-700'
-              }`}
-            >
-              Xây dựng &amp; Sản xuất
-            </button>
+          <div role="tablist" className="flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
+            {PRICING_SECTORS.map((sec) => (
+              <button
+                key={sec.key}
+                type="button"
+                role="tab"
+                aria-selected={sectorTab === sec.key}
+                onClick={() => setSectorTab(sec.key)}
+                className={`min-h-11 cursor-pointer rounded-lg px-3.5 text-xs font-bold ${
+                  sectorTab === sec.key ? 'bg-[#0B2545] text-white' : 'text-slate-700'
+                }`}
+              >
+                {sec.label}
+              </button>
+            ))}
           </div>
         </div>
 

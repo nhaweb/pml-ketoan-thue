@@ -3,13 +3,14 @@ import { Footer, Header } from '@/components/sections/site-chrome'
 import { PricingPageClient } from '@/components/tools/pricing-matrix'
 import { PLANS } from '@/content/plans'
 import { site } from '@/content/site'
+import { createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: `Bảng giá dịch vụ kế toán thuế | ${site.brand}`,
   description:
     'Bảng giá kế toán thuế trọn gói theo số chứng từ, ngành nghề, quy mô nhân sự và các dịch vụ lẻ.',
-  alternates: { canonical: '/bang-gia' },
-}
+  path: '/bang-gia',
+})
 
 export default function BangGiaPage() {
   const jsonLd = {

@@ -148,8 +148,8 @@ function ProofSection() {
             </h2>
             <p className="mt-3 text-[15px] leading-6 text-slate-600">
               {site.legalName.value}
-              {site.license.show ? ` hoạt động với ${site.license.value} (MST ${site.taxCode.value}).` : ` (MST ${site.taxCode.value}).`}{' '}
-              Mọi nghiệp vụ đều có hợp đồng phạm vi công việc và quy trình kiểm soát chứng từ nhiều lớp.
+              {site.taxCode.show ? ` (MST ${site.taxCode.value})` : ''}
+              {site.license.show ? ` · ${site.license.value}` : ''}. Mọi nghiệp vụ đều có hợp đồng phạm vi công việc và quy trình kiểm soát chứng từ nhiều lớp.
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {showCaseStudy && (
@@ -453,7 +453,7 @@ function PricingTable() {
 const taxDeadlinesPreview = [
   ['Kê khai GTGT & TNCN theo tháng', 'Ngày 20 tháng tiếp theo', 'Doanh nghiệp kê khai theo tháng'],
   ['Kê khai GTGT & TNCN theo quý', 'Ngày cuối tháng đầu quý sau', 'Doanh nghiệp nhỏ & vừa kê khai quý'],
-  ['Tạm nộp thuế TNDN quý', 'Ngày 30 tháng đầu quý sau', 'Tổng 4 quý tối thiểu 80% số quyết toán'],
+  ['Tạm nộp thuế TNDN quý', 'Ngày 30 tháng đầu quý sau', 'Đối chiếu tỷ lệ tạm nộp theo Luật QLT hiệu lực từ 01/07/2026'],
   ['BCTC & Quyết toán thuế TNDN/TNCN', 'Ngày cuối tháng thứ 3 năm sau', 'Áp dụng theo năm dương lịch'],
 ] as const
 

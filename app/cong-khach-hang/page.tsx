@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
 import { ClientPortalLookup } from '@/components/portal/portal-preview'
 import { Footer, Header, MobileStickyCta } from '@/components/sections/site-chrome'
-import { siteConfig } from '@/lib/site-config'
+import { site } from '@/content/site'
+import { createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: `Cổng khách hàng (Demo) | ${siteConfig.brandName}`,
+export const metadata: Metadata = createPageMetadata({
+  title: `Cổng khách hàng (Bản xem trước) | ${site.brand}`,
   description:
     'Xem trước cổng khách hàng PML Tax: tra cứu tiến độ hồ sơ thuế, chứng từ và trao đổi với chuyên viên.',
-  alternates: { canonical: '/cong-khach-hang' },
-  robots: { index: false, follow: false },
-}
+  path: '/cong-khach-hang',
+  noIndex: true,
+})
 
 export default function CongKhachHangPage() {
   return (

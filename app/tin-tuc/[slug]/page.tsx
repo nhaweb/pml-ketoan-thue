@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { Footer, Header, MobileStickyCta } from '@/components/sections/site-chrome'
 import { ARTICLES, getArticleBySlug } from '@/content/articles'
 import { site } from '@/content/site'
-import { absoluteUrl } from '@/lib/seo'
+import { absoluteUrl, createPageMetadata } from '@/lib/seo'
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }))
@@ -19,11 +19,11 @@ export async function generateMetadata({
   const { slug } = await params
   const article = getArticleBySlug(slug)
   if (!article) return {}
-  return {
+  return createPageMetadata({
     title: `${article.title} | ${site.brand}`,
     description: article.excerpt,
-    alternates: { canonical: `/tin-tuc/${article.slug}` },
-  }
+    path: `/tin-tuc/${article.slug}`,
+  })
 }
 
 export default async function ArticleDetailPage({

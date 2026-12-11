@@ -16,6 +16,7 @@ export interface EstimatorPayload {
   sector: string
   invoices: number
   fee: number
+  isAccountingFee?: boolean
   service?: LeadFormValues['service']
   companySize?: string
   summary?: string
@@ -92,8 +93,8 @@ export function LeadForm({
         estimator: { sector: detail.sector, invoices: detail.invoices, fee: detail.fee },
       })
     }
-    window.addEventListener('antin:estimator', onEstimatorSelect)
-    return () => window.removeEventListener('antin:estimator', onEstimatorSelect)
+    window.addEventListener('pml:estimator', onEstimatorSelect)
+    return () => window.removeEventListener('pml:estimator', onEstimatorSelect)
   }, [setValue, sourcePage])
 
   async function onSubmit(values: LeadFormValues) {
@@ -196,11 +197,20 @@ export function LeadForm({
       </div>
 
       {estimator && (
-        <div className="mb-4 rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-2.5 text-xs text-[#0B2545]">
-          <strong>Đã đính kèm ước tính:</strong> {estimator.sector} · {estimator.invoices} hóa đơn ·{' '}
-          <span className="font-bold text-[#0F766E] tabular-nums">
-            {formatMoney(estimator.fee)}
-          </span>
+        <div className="mb-4 rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-2.5 text-[13px] text-[#0B2545]">
+          {estimator.isAccountingFee ? (
+            <>
+              <strong>Đã đính kèm ước tính:</strong> {estimator.sector} · {estimator.invoices}{' '}
+              hóa đơn ·{' '}
+              <span className="font-bold text-[#0F766E] tabular-nums">
+                {formatMoney(estimator.fee)}
+              </span>
+            </>
+          ) : (
+            <span>
+              <strong>Đã đính kèm:</strong> {estimator.summary || estimator.sector}
+            </span>
+          )}
         </div>
       )}
 
@@ -231,7 +241,7 @@ export function LeadForm({
         </div>
       ) : (
         <div className="grid gap-3">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid items-start gap-3 sm:grid-cols-2">
             <label className="form-label" htmlFor="lead-name">
               Họ và tên *
               <input
@@ -244,8 +254,8 @@ export function LeadForm({
                 {...register('fullName')}
               />
               {errors.fullName && (
-                <span id="lead-name-error" role="alert" className="form-error flex items-center gap-1">
-                  <AlertCircle size={12} /> {errors.fullName.message}
+                <span id="lead-name-error" role="alert" className="form-error">
+                  <AlertCircle size={14} className="mt-0.5 shrink-0" /> {errors.fullName.message}
                 </span>
               )}
             </label>
@@ -264,14 +274,14 @@ export function LeadForm({
                 {...register('phone')}
               />
               {errors.phone && (
-                <span id="lead-phone-error" role="alert" className="form-error flex items-center gap-1">
-                  <AlertCircle size={12} /> {errors.phone.message}
+                <span id="lead-phone-error" role="alert" className="form-error">
+                  <AlertCircle size={14} className="mt-0.5 shrink-0" /> {errors.phone.message}
                 </span>
               )}
             </label>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid items-start gap-3 sm:grid-cols-2">
             <label className="form-label" htmlFor="lead-company">
               MST hoặc tên công ty
               <input
@@ -296,14 +306,14 @@ export function LeadForm({
                 {...register('email')}
               />
               {errors.email && (
-                <span id="lead-email-error" role="alert" className="form-error flex items-center gap-1">
-                  <AlertCircle size={12} /> {errors.email.message}
+                <span id="lead-email-error" role="alert" className="form-error">
+                  <AlertCircle size={14} className="mt-0.5 shrink-0" /> {errors.email.message}
                 </span>
               )}
             </label>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid items-start gap-3 sm:grid-cols-2">
             <label className="form-label" htmlFor="lead-need">
               Nhu cầu dịch vụ *
               <select
@@ -322,8 +332,8 @@ export function LeadForm({
                 <option value="khac">Khác</option>
               </select>
               {errors.service && (
-                <span id="lead-need-error" role="alert" className="form-error flex items-center gap-1">
-                  <AlertCircle size={12} /> {errors.service.message}
+                <span id="lead-need-error" role="alert" className="form-error">
+                  <AlertCircle size={14} className="mt-0.5 shrink-0" /> {errors.service.message}
                 </span>
               )}
             </label>
@@ -341,7 +351,7 @@ export function LeadForm({
             </label>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid items-start gap-3 sm:grid-cols-2">
             <label className="form-label" htmlFor="lead-entity">
               Loại hình
               <select id="lead-entity" className="form-input" {...register('entityType')}>
@@ -363,24 +373,26 @@ export function LeadForm({
 
           <label className="form-label" htmlFor="lead-message">
             Ghi chú thêm (tùy chọn)
-            <input
+            <textarea
               id="lead-message"
-              className="form-input"
+              rows={2}
+              className="form-input min-h-[72px] py-2.5"
               placeholder="Câu hỏi hoặc nhu cầu cụ thể"
               {...register('message')}
             />
           </label>
 
           <div className="pt-1">
-            <label className="flex min-h-11 cursor-pointer items-start gap-2.5 text-[13px] leading-5 text-slate-700">
+            <div className="flex min-h-11 items-start gap-2.5 text-[13px] leading-5 text-slate-700">
               <input
+                id="lead-consent"
                 type="checkbox"
-                className="mt-0.5 size-4 shrink-0 accent-[#0F766E]"
+                className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[#0F766E]"
                 aria-invalid={Boolean(errors.consent)}
                 aria-describedby={errors.consent ? 'lead-consent-error' : undefined}
                 {...register('consent')}
               />
-              <span>
+              <label htmlFor="lead-consent" className="cursor-pointer">
                 Tôi đồng ý cho {site.brand} liên hệ tư vấn và xử lý thông tin theo{' '}
                 <Link
                   href="/chinh-sach-bao-mat"
@@ -389,11 +401,11 @@ export function LeadForm({
                   chính sách bảo mật
                 </Link>
                 .
-              </span>
-            </label>
+              </label>
+            </div>
             {errors.consent && (
-              <span id="lead-consent-error" role="alert" className="form-error flex items-center gap-1">
-                <AlertCircle size={12} /> {errors.consent.message}
+              <span id="lead-consent-error" role="alert" className="form-error">
+                <AlertCircle size={14} className="mt-0.5 shrink-0" /> {errors.consent.message}
               </span>
             )}
           </div>

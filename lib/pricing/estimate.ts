@@ -1,24 +1,22 @@
-import { ESTIMATOR_BASE_FEES, ESTIMATOR_INVOICE_STEP } from '@/content/pricing'
+import { bookkeepingTiers, PRICING_SECTORS, type PricingSectorKey } from '@/content/pricing'
 
-export const FEE_SECTORS = [
-  'Thương mại',
-  'Dịch vụ',
-  'Xây dựng & Sản xuất',
-  'Hộ kinh doanh',
-] as const
+export const FEE_SECTORS = PRICING_SECTORS.map((s) => s.label)
 
-export type FeeSector = (typeof FEE_SECTORS)[number]
+export function resolveSectorKey(sectorLabel: string): PricingSectorKey {
+  return PRICING_SECTORS.find((s) => s.label === sectorLabel)?.key ?? 'thuongMai'
+}
 
 export function estimateAccountingFee(sector: string, invoices: number): number {
-  const safeInvoices = Math.max(0, invoices)
-  const base =
-    ESTIMATOR_BASE_FEES[sector as keyof typeof ESTIMATOR_BASE_FEES] ??
-    ESTIMATOR_BASE_FEES['Thương mại']
-  const extra =
-    Math.max(0, safeInvoices - ESTIMATOR_INVOICE_STEP.includedInvoices) *
-    ESTIMATOR_INVOICE_STEP.perExtraInvoice
-  return (
-    Math.round((base + extra) / ESTIMATOR_INVOICE_STEP.roundingUnit) *
-    ESTIMATOR_INVOICE_STEP.roundingUnit
+  const safeInvoices = Math.max(0, Math.floor(invoices))
+  const sectorKey = resolveSectorKey(sector)
+  const tier = bookkeepingTiers.find(
+    (t) =>
+      safeInvoices >= t.invoicesMin &&
+      (t.invoicesMax === null || safeInvoices <= t.invoicesMax),
   )
+  const tierPrice = tier?.price[sectorKey]
+  if (tierPrice !== undefined && tierPrice !== null) {
+    return tierPrice
+  }
+  return 3500000
 }

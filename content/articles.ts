@@ -28,8 +28,14 @@ export const ARTICLES: Article[] = [
       {
         heading: '2. Biểu thuế lũy tiến rút gọn còn 5 bậc',
         paragraphs: [
-          'Biểu thuế 5 bậc mới gồm các mức thuế suất 5%, 15%, 25%, 30% và 35%, giúp giảm độ dốc ở các bậc thu nhập trung bình.',
+          'Theo Điều 9 Luật Thuế TNCN 109/2025/QH15, biểu thuế 5 bậc từ kỳ tính thuế 2026 gồm: 5% (đến 10 triệu), 10% (trên 10–30 triệu), 20% (trên 30–60 triệu), 30% (trên 60–100 triệu) và 35% (trên 100 triệu đồng/tháng).',
           'Bạn có thể thử ước tính nhanh mức thuế tạm tính bằng công cụ Tính nhanh thuế TNCN trên trang chủ PML Tax.',
+        ],
+      },
+      {
+        heading: '3. Căn cứ & rà soát nội dung',
+        paragraphs: [
+          'Biên soạn bởi Ban Nghiệp vụ Thuế PML Tax · Rà soát lần cuối: 11/12/2026. Căn cứ: Luật Thuế TNCN 109/2025/QH15 Điều 9 và Điều 10.',
         ],
       },
     ],
@@ -77,6 +83,24 @@ export const ARTICLES: Article[] = [
         heading: '2. Đối chiếu chứng từ thanh toán không dùng tiền mặt',
         paragraphs: [
           'Đối với hóa đơn đủ điều kiện khấu trừ, chứng từ chuyển khoản ngân hàng đúng tài khoản doanh nghiệp là điều kiện tiên quyết để tránh bị loại chi phí khi quyết toán.',
+        ],
+      },
+      {
+        heading: '3. Đối chiếu thông tin hàng hóa, dịch vụ với hoạt động kinh doanh',
+        paragraphs: [
+          'Nội dung tên hàng hóa, dịch vụ, đơn vị tính và số lượng trên hóa đơn phải khớp với hợp đồng kinh tế, phiếu xuất kho hoặc biên bản nghiệm thu bàn giao.',
+        ],
+      },
+      {
+        heading: '4. Kiểm tra trạng thái hoạt động của nhà cung cấp',
+        paragraphs: [
+          'Tra cứu tình trạng mã số thuế người bán trên Cổng thông tin thuế trước khi kê khai khấu trừ để tránh rủi ro hóa đơn từ doanh nghiệp bỏ địa chỉ kinh doanh.',
+        ],
+      },
+      {
+        heading: '5. Kê khai và lưu trữ đồng bộ theo kỳ',
+        paragraphs: [
+          'Lưu trữ tập trung hóa đơn điện tử cùng chứng từ thanh toán theo từng tháng/quý để sẵn sàng đối chiếu khi quyết toán năm hoặc giải trình.',
         ],
       },
     ],

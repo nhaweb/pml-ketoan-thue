@@ -1,65 +1,95 @@
-export const PRICING_UPDATED_AT = '10/12/2026'
+export const PRICING_UPDATED_AT = '11/12/2026'
 
-export const ESTIMATOR_BASE_FEES = {
-  'Hộ kinh doanh': 450000,
-  'Dịch vụ': 850000,
-  'Thương mại': 1000000,
-  'Xây dựng & Sản xuất': 1600000,
-} as const
+export type PricingSectorKey =
+  | 'hoKinhDoanh'
+  | 'dichVu'
+  | 'thuongMai'
+  | 'xayDungSanXuat'
 
-export const ESTIMATOR_INVOICE_STEP = {
-  includedInvoices: 20,
-  perExtraInvoice: 18000,
-  roundingUnit: 50000,
-} as const
+export const PRICING_SECTORS: { key: PricingSectorKey; label: string }[] = [
+  { key: 'thuongMai', label: 'Thương mại' },
+  { key: 'dichVu', label: 'Dịch vụ' },
+  { key: 'xayDungSanXuat', label: 'Xây dựng & Sản xuất' },
+  { key: 'hoKinhDoanh', label: 'Hộ kinh doanh' },
+]
 
 export const bookkeepingTiers = [
   {
     id: 'none',
-    label: 'Chưa phát sinh',
+    label: 'Chưa phát sinh (0 hóa đơn)',
     invoicesMin: 0,
     invoicesMax: 0,
-    price: { dichvu_thuongmai: 500000, xaydung_sanxuat: 800000 },
+    price: {
+      hoKinhDoanh: 450000,
+      dichVu: 500000,
+      thuongMai: 500000,
+      xayDungSanXuat: 800000,
+    },
     verified: false, // TODO(Nhat): xác nhận bảng giá theo chứng từ
   },
   {
-    id: '1-10',
-    label: '1–10 chứng từ/tháng',
+    id: '1-20',
+    label: '1–20 hóa đơn/tháng',
     invoicesMin: 1,
-    invoicesMax: 10,
-    price: { dichvu_thuongmai: 800000, xaydung_sanxuat: 1200000 },
+    invoicesMax: 20,
+    price: {
+      hoKinhDoanh: 450000,
+      dichVu: 500000,
+      thuongMai: 500000,
+      xayDungSanXuat: 1000000,
+    },
     verified: false,
   },
   {
-    id: '11-30',
-    label: '11–30 chứng từ/tháng',
-    invoicesMin: 11,
-    invoicesMax: 30,
-    price: { dichvu_thuongmai: 1200000, xaydung_sanxuat: 1600000 },
+    id: '21-40',
+    label: '21–40 hóa đơn/tháng',
+    invoicesMin: 21,
+    invoicesMax: 40,
+    price: {
+      hoKinhDoanh: 700000,
+      dichVu: 1000000,
+      thuongMai: 1200000,
+      xayDungSanXuat: 1600000,
+    },
     verified: false,
   },
   {
-    id: '31-50',
-    label: '31–50 chứng từ/tháng',
-    invoicesMin: 31,
-    invoicesMax: 50,
-    price: { dichvu_thuongmai: 1500000, xaydung_sanxuat: 2150000 },
+    id: '41-70',
+    label: '41–70 hóa đơn/tháng',
+    invoicesMin: 41,
+    invoicesMax: 70,
+    price: {
+      hoKinhDoanh: 1000000,
+      dichVu: 1400000,
+      thuongMai: 1650000,
+      xayDungSanXuat: 2200000,
+    },
     verified: false,
   },
   {
-    id: '51-100',
-    label: '51–100 chứng từ/tháng',
-    invoicesMin: 51,
-    invoicesMax: 100,
-    price: { dichvu_thuongmai: 2450000, xaydung_sanxuat: 3050000 },
+    id: '71-120',
+    label: '71–120 hóa đơn/tháng',
+    invoicesMin: 71,
+    invoicesMax: 120,
+    price: {
+      hoKinhDoanh: 1400000,
+      dichVu: 2000000,
+      thuongMai: 2400000,
+      xayDungSanXuat: 3000000,
+    },
     verified: false,
   },
   {
-    id: 'gt-100',
-    label: '>100 chứng từ/tháng',
-    invoicesMin: 101,
+    id: 'gt-120',
+    label: '>120 hóa đơn/tháng',
+    invoicesMin: 121,
     invoicesMax: null,
-    price: { dichvu_thuongmai: null, xaydung_sanxuat: null },
+    price: {
+      hoKinhDoanh: null,
+      dichVu: null,
+      thuongMai: null,
+      xayDungSanXuat: null,
+    },
     verified: false,
   },
 ] as const

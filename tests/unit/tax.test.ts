@@ -1,3 +1,4 @@
+import { format } from 'date-fns'
 import { describe, expect, it } from 'vitest'
 import { calculateCit } from '@/lib/tax/cit'
 import { getUpcomingDeadlines } from '@/lib/tax/deadlines'
@@ -7,33 +8,40 @@ import { calculatePit2026 } from '@/lib/tax/pit'
 import { PIT_RULES_2026 } from '@/lib/tax/rules'
 import { calculateVat } from '@/lib/tax/vat'
 
-describe('PIT 2026 engine', () => {
+describe('PIT 2026 engine (Luật 109/2025/QH15 Điều 9 & 10)', () => {
   it('uses 15.5M personal and 6.2M dependent deductions', () => {
     expect(PIT_RULES_2026.personalDeduction.amount).toBe(15_500_000)
     expect(PIT_RULES_2026.dependentDeduction.amount).toBe(6_200_000)
   })
 
-  it('returns 0 tax when gross <= deductions + insurance', () => {
+  it('computes 35M / 1 NPT / 3.675M = 481,250đ', () => {
     const res = calculatePit2026({
-      grossIncome: 25_000_000,
-      mandatoryInsurance: 3_300_000,
+      grossIncome: 35_000_000,
+      mandatoryInsurance: 3_675_000,
       dependents: 1,
     })
-    expect(res.taxableIncome).toBe(0)
-    expect(res.totalTax).toBe(0)
+    expect(res.taxableIncome).toBe(9_625_000)
+    expect(res.totalTax).toBe(481_250)
   })
 
-  it('computes 5-bracket progressive tax accurately', () => {
-    // 50M gross - 3.5M ins - 15.5M - 6.2M (1 dep) = 24.8M taxable
-    // Tier 1 (10M * 5%) = 500k; Tier 2 (14.8M * 15%) = 2.22M => total 2.72M
+  it('computes 80M / 2 NPT / 8.4M = 5,240,000đ', () => {
     const res = calculatePit2026({
-      grossIncome: 50_000_000,
-      mandatoryInsurance: 3_500_000,
-      dependents: 1,
+      grossIncome: 80_000_000,
+      mandatoryInsurance: 8_400_000,
+      dependents: 2,
     })
-    expect(res.taxableIncome).toBe(24_800_000)
-    expect(res.totalTax).toBe(2_720_000)
-    expect(res.breakdown).toHaveLength(2)
+    expect(res.taxableIncome).toBe(43_700_000)
+    expect(res.totalTax).toBe(5_240_000)
+  })
+
+  it('computes 150M / 0 NPT / 15.75M = 27,062,500đ', () => {
+    const res = calculatePit2026({
+      grossIncome: 150_000_000,
+      mandatoryInsurance: 15_750_000,
+      dependents: 0,
+    })
+    expect(res.taxableIncome).toBe(118_750_000)
+    expect(res.totalTax).toBe(27_062_500)
   })
 })
 
@@ -65,26 +73,35 @@ describe('CIT & VAT engines', () => {
   })
 })
 
-describe('HKD 2026 engine', () => {
+describe('HKD 2026 engine (NĐ 68/2026/NĐ-CP)', () => {
   it('exempts revenue <= 500M VND/year', () => {
     const res = calculateHkd2026({ annualRevenue: 500_000_000, sectorKey: 'phan-phoi-hang-hoa' })
     expect(res.isExempt).toBe(true)
     expect(res.totalEstimatedTax).toBe(0)
   })
 
-  it('calculates tax on excess above 500M', () => {
-    const res = calculateHkd2026({ annualRevenue: 700_000_000, sectorKey: 'phan-phoi-hang-hoa' })
+  it('calculates VAT on full revenue and PIT on excess above 500M (650M retail = 7.25M)', () => {
+    const res = calculateHkd2026({ annualRevenue: 650_000_000, sectorKey: 'phan-phoi-hang-hoa' })
     expect(res.isExempt).toBe(false)
-    expect(res.taxableRevenue).toBe(200_000_000)
-    expect(res.estimatedVat).toBe(2_000_000)
-    expect(res.estimatedPit).toBe(1_000_000)
+    expect(res.estimatedVat).toBe(6_500_000)
+    expect(res.estimatedPit).toBe(750_000)
+    expect(res.totalEstimatedTax).toBe(7_250_000)
   })
 })
 
-describe('Tax deadlines & ICS', () => {
-  it('generates deadlines and valid ICS output', () => {
+describe('Tax deadlines (NĐ 252/2026/NĐ-CP) & ICS', () => {
+  it('sets Q2/Q3 CIT provisional due dates to end of month (31/07 and 02/11)', () => {
+    const items = getUpcomingDeadlines(2026, 'dn-quy').filter(
+      (i) => i.key.startsWith('cit-quarterly-provisional'),
+    )
+    const q2 = items.find((i) => i.periodLabel === 'Quý 2/2026')
+    const q3 = items.find((i) => i.periodLabel === 'Quý 3/2026')
+    expect(format(q2!.adjustedDueDate, 'dd/MM/yyyy')).toBe('31/07/2026')
+    expect(format(q3!.adjustedDueDate, 'dd/MM/yyyy')).toBe('02/11/2026')
+  })
+
+  it('generates valid ICS output', () => {
     const items = getUpcomingDeadlines(2026, 'dn-quy')
-    expect(items.length).toBeGreaterThan(0)
     const ics = generateTaxCalendarIcs(items.slice(0, 2))
     expect(ics).toContain('BEGIN:VCALENDAR')
     expect(ics).toContain('BEGIN:VEVENT')

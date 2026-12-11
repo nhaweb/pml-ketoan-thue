@@ -7,12 +7,13 @@ export const site = {
   },
   taxCode: {
     value: '0318456789',
-    verified: false, // TODO(Nhat): cập nhật mã số thuế thật
+    verified: false, // TODO(Nhat): cập nhật mã số thuế thật và đặt show: true
+    show: false,
   },
   license: {
     value: 'GCN ĐLT số 1245/GP-ĐLT',
-    verified: false, // TODO(Nhat): xác nhận số giấy phép đại lý thuế hoặc đặt show: false
-    show: true,
+    verified: false, // TODO(Nhat): xác nhận số giấy phép đại lý thuế và đặt show: true
+    show: false,
   },
   address: {
     value: 'Tầng 5, 128 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh',

@@ -55,7 +55,7 @@ export function ClientPortalLookup() {
               href="/cong-khach-hang"
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0F766E] px-4 text-sm font-bold text-white hover:bg-[#115E59]"
             >
-              Mở Cổng khách hàng (Demo) <ArrowRight size={14} />
+              Mở Cổng khách hàng (Bản xem trước) <ArrowRight size={14} />
             </Link>
           </div>
           <div className="mt-6 flex items-center gap-2 text-[13px] text-slate-300">

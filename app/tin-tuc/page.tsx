@@ -3,14 +3,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Footer, Header, MobileStickyCta } from '@/components/sections/site-chrome'
 import { ARTICLES } from '@/content/articles'
-import { siteConfig } from '@/lib/site-config'
+import { site } from '@/content/site'
+import { createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: `Tin tức & Cẩm nang thuế | ${siteConfig.brandName}`,
+export const metadata: Metadata = createPageMetadata({
+  title: `Tin tức & Cẩm nang thuế | ${site.brand}`,
   description:
     'Cập nhật chính sách thuế TNCN 2026, hướng dẫn hộ kinh doanh bỏ thuế khoán và checklist kiểm tra hóa đơn.',
-  alternates: { canonical: '/tin-tuc' },
-}
+  path: '/tin-tuc',
+})
 
 export default function TinTucPage() {
   return (

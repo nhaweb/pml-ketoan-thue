@@ -18,15 +18,15 @@ import { site } from '@/content/site'
 
 export function Brand() {
   return (
-    <Link href="/#top" className="flex shrink-0 items-center gap-3" aria-label={`${site.brand} - Trang chủ`}>
-      <span className="grid size-11 place-items-center rounded-2xl bg-[#0B2545] text-white">
-        <Landmark size={22} strokeWidth={1.75} />
+    <Link href="/#top" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3" aria-label={`${site.brand} - Trang chủ`}>
+      <span className="grid size-10 place-items-center rounded-2xl bg-[#0B2545] text-white sm:size-11">
+        <Landmark size={20} strokeWidth={1.75} />
       </span>
       <span className="leading-tight">
         <strong className="block text-[18px] font-extrabold tracking-tight text-[#0B2545]">
           pml<span className="text-[#0F766E]">.</span>
         </strong>
-        <span className="whitespace-nowrap text-[13px] font-bold uppercase tracking-[.06em] text-slate-600">
+        <span className="hidden whitespace-nowrap text-[13px] font-bold uppercase tracking-[.06em] text-slate-600 min-[400px]:block">
           Tax &amp; Accounting
         </span>
       </span>
@@ -105,7 +105,7 @@ export function Header({ isHome = true }: { isHome?: boolean }) {
         </div>
       </div>
 
-      <div className="site-header-inner mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-5 md:px-6">
+      <div className="site-header-inner mx-auto flex max-w-[1240px] min-w-0 items-center justify-between gap-2 px-4 sm:gap-3 sm:px-5 md:px-6">
         <Brand />
         <nav aria-label="Điều hướng chính" className="hidden items-center gap-3.5 xl:flex">
           {links.map(([label, href]) => (
@@ -118,10 +118,10 @@ export function Header({ isHome = true }: { isHome?: boolean }) {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href={`${prefix}#bao-gia`}
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0F766E] px-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#115E59] sm:px-4"
+            className="hidden min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0F766E] px-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#115E59] min-[420px]:inline-flex sm:px-4"
           >
             Nhận báo giá <ArrowRight size={15} />
           </Link>
@@ -187,9 +187,18 @@ export function Footer() {
             <div className="mt-4 rounded-xl border border-white/15 bg-white/5 p-3 text-[13px] leading-6 text-slate-200">
               <strong className="text-white">{site.legalName.value}</strong>
               <br />
-              MST: {site.taxCode.value}
-              {site.license.show ? ` · ${site.license.value}` : ''}
-              <br />
+              {site.taxCode.show ? (
+                <>
+                  MST: {site.taxCode.value}
+                  {site.license.show ? ` · ${site.license.value}` : ''}
+                  <br />
+                </>
+              ) : (
+                <>
+                  Thông tin pháp nhân &amp; MST chính thức đang được cập nhật.
+                  <br />
+                </>
+              )}
               {site.address.value}
               <br />
               <a
@@ -254,7 +263,7 @@ export function Footer() {
                 Liên hệ
               </Link>
               <Link className="footer-link text-slate-400" href="/cong-khach-hang">
-                Cổng khách hàng (sắp ra mắt)
+                Cổng khách hàng (Bản xem trước)
               </Link>
             </div>
           </div>

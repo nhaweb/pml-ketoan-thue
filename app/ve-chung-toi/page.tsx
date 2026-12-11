@@ -5,12 +5,13 @@ import Link from 'next/link'
 import { Footer, Header } from '@/components/sections/site-chrome'
 import { about } from '@/content/about'
 import { site } from '@/content/site'
+import { createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: `Giới thiệu & Đội ngũ | ${site.brand}`,
   description: `Tìm hiểu về ${site.legalName.value}, giá trị cốt lõi và cam kết đồng hành cùng doanh nghiệp Việt.`,
-  alternates: { canonical: '/ve-chung-toi' },
-}
+  path: '/ve-chung-toi',
+})
 
 export default function VeChungToiPage() {
   const isProd = process.env.NODE_ENV === 'production'

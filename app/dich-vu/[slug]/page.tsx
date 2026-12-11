@@ -8,7 +8,7 @@ import { FAQS } from '@/content/faq'
 import { getServiceBySlug, SERVICES } from '@/content/services'
 import { site } from '@/content/site'
 import { formatMoney } from '@/lib/format'
-import { absoluteUrl } from '@/lib/seo'
+import { absoluteUrl, createPageMetadata } from '@/lib/seo'
 import type { ServiceKey } from '@/lib/types'
 
 export function generateStaticParams() {
@@ -23,11 +23,11 @@ export async function generateMetadata({
   const { slug } = await params
   const service = getServiceBySlug(slug)
   if (!service) return {}
-  return {
+  return createPageMetadata({
     title: `${service.title} | ${site.brand}`,
     description: service.summary,
-    alternates: { canonical: `/dich-vu/${service.slug}` },
-  }
+    path: `/dich-vu/${service.slug}`,
+  })
 }
 
 export default async function ServiceDetailPage({

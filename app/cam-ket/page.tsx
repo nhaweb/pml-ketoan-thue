@@ -5,13 +5,14 @@ import Link from 'next/link'
 import { Footer, Header } from '@/components/sections/site-chrome'
 import { commitments, workflowSteps } from '@/content/commitments'
 import { site } from '@/content/site'
+import { createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: `Cam kết & Bảo mật dữ liệu | ${site.brand}`,
   description:
     'Phạm vi hợp đồng, cơ chế xử lý sai sót, bảo mật chứng từ và quy trình phối hợp 4 bước tại PML Tax.',
-  alternates: { canonical: '/cam-ket' },
-}
+  path: '/cam-ket',
+})
 
 export default function CamKetPage() {
   return (

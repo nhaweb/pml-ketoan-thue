@@ -3,13 +3,13 @@ import type { Metadata } from 'next'
 import { LeadForm } from '@/components/forms/lead-form'
 import { Footer, Header } from '@/components/sections/site-chrome'
 import { site } from '@/content/site'
-import { absoluteUrl } from '@/lib/seo'
+import { absoluteUrl, createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: `Liên hệ ${site.brand}`,
   description: `Liên hệ tư vấn kế toán thuế ${site.brand} qua hotline ${site.hotline.display}, Zalo hoặc đặt lịch tại văn phòng.`,
-  alternates: { canonical: '/lien-he' },
-}
+  path: '/lien-he',
+})
 
 export default function LienHePage() {
   const jsonLd = {

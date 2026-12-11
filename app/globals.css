@@ -84,8 +84,8 @@
 @layer base {
   * { @apply border-border; }
   :root { --header-offset: 112px; --section-scroll-margin: 12px; }
-  html { scroll-behavior: smooth; scroll-padding-top: var(--header-offset); }
-  body { @apply bg-background text-foreground; font-family: var(--font-be-vietnam-pro), var(--font-noto-sans), Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.65; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--header-offset); overflow-x: clip; }
+  body { @apply bg-background text-foreground; font-family: var(--font-be-vietnam-pro), var(--font-noto-sans), Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.65; overflow-x: clip; }
   button, a, input, select { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }
   ::selection { background: #ccfbf1; color: #0b2545; }
@@ -127,11 +127,12 @@
   .logo-marquee-track:hover { animation-play-state: paused; }
   .reveal-item { opacity: 0; transform: translateY(14px); transition: opacity .35s ease-out, transform .35s ease-out; }
   .reveal-item[data-visible="true"] { opacity: 1; transform: translateY(0); }
-  .form-label { display: grid; gap: .45rem; color: #334155; font-size: 14px; font-weight: 700; }
+  .form-label { display: grid; align-content: start; gap: .45rem; color: #334155; font-size: 14px; font-weight: 700; }
   .form-input { width: 100%; height: 46px; border: 1px solid #cbd5e1; border-radius: 11px; background: white; padding: 0 .85rem; color: #0b2545; font-size: 16px; transition: border-color .16s; }
   .form-input::placeholder { color: #64748b; opacity: 1; }
+  .form-input[aria-invalid="true"] { border-color: #b42318; background-color: #fef2f2; }
   .form-input:focus-visible { border-color: #0F766E; outline: 2px solid #0F766E; outline-offset: 2px; }
-  .form-error { display: block; margin-top: .25rem; color: #b42318; font-size: 13px; font-weight: 600; }
+  .form-error { display: flex; align-items: flex-start; gap: .35rem; margin-top: .15rem; color: #b42318; font-size: 13px; font-weight: 600; line-height: 1.35; }
   .site-header { transition: box-shadow .2s ease; }
   .site-header[data-scrolled="true"] { box-shadow: 0 1px 0 0 rgb(15 23 42 / 0.08), 0 8px 24px -16px rgb(15 23 42 / 0.25); }
   .site-header-inner { padding-block: 0.75rem; transition: padding .2s ease; }

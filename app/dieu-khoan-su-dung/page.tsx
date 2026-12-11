@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import { Footer, Header } from '@/components/sections/site-chrome'
 import { privacyPolicy } from '@/content/legal/privacy'
 import { site } from '@/content/site'
+import { createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: `Điều khoản sử dụng | ${site.brand}`,
   description: `Điều khoản sử dụng website và các công cụ ước tính thuế tham khảo tại ${site.brand}.`,
-  alternates: { canonical: '/dieu-khoan-su-dung' },
-}
+  path: '/dieu-khoan-su-dung',
+})
 
 export default function TermsPage() {
   return (

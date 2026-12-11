@@ -15,9 +15,11 @@ export const FIXED_HOLIDAYS: HolidayEntry[] = [
 ]
 
 // Ngày nghỉ lễ âm lịch thay đổi theo từng năm — cần đối chiếu lịch nghỉ chính thức hằng năm
-export const LUNAR_HOLIDAYS_2026: { isoDate: string; name: string; verified: false }[] = [
+export const LUNAR_HOLIDAYS_REF: { isoDate: string; name: string; verified: false }[] = [
   { isoDate: '2026-02-17', name: 'Mùng 1 Tết Bính Ngọ (tham khảo)', verified: false },
-  { isoDate: '2026-04-26', name: 'Giỗ Tổ Hùng Vương (tham khảo)', verified: false },
+  { isoDate: '2026-04-26', name: 'Giỗ Tổ Hùng Vương 2026 (tham khảo)', verified: false },
+  { isoDate: '2027-02-06', name: 'Mùng 1 Tết Đinh Mùi (tham khảo)', verified: false },
+  { isoDate: '2027-04-16', name: 'Giỗ Tổ Hùng Vương 2027 (tham khảo)', verified: false },
 ]
 
 export function isVietnamHolidayOrWeekend(date: Date): boolean {
@@ -26,7 +28,7 @@ export function isVietnamHolidayOrWeekend(date: Date): boolean {
   const d = date.getDate()
   if (FIXED_HOLIDAYS.some((h) => h.month === m && h.day === d)) return true
   const iso = `${date.getFullYear()}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-  return LUNAR_HOLIDAYS_2026.some((h) => h.isoDate === iso)
+  return LUNAR_HOLIDAYS_REF.some((h) => h.isoDate === iso)
 }
 
 export function nextBusinessDay(date: Date): Date {

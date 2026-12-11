@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import { Footer, Header, MobileStickyCta } from '@/components/sections/site-chrome'
 import { TaxCalendarClient } from '@/components/tools/tax-calendar-client'
-import { siteConfig } from '@/lib/site-config'
+import { site } from '@/content/site'
+import { createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: `Lịch nộp tờ khai thuế cá nhân hóa (.ics) | ${siteConfig.brandName}`,
+export const metadata: Metadata = createPageMetadata({
+  title: `Lịch nộp tờ khai thuế cá nhân hóa (.ics) | ${site.brand}`,
   description:
     'Tra cứu hạn nộp tờ khai thuế GTGT, TNCN, TNDN theo tháng/quý/năm, tự động dời ngày làm việc kế tiếp và tải file .ics.',
-  alternates: { canonical: '/lich-thue' },
-}
+  path: '/lich-thue',
+})
 
 export default function LichThuePage() {
   return (

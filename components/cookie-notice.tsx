@@ -4,10 +4,10 @@ import Link from 'next/link'
 import Script from 'next/script'
 import { useEffect, useState } from 'react'
 
-const STORAGE_KEY = 'antin_cookie_consent'
+const STORAGE_KEY = 'pml_cookie_consent'
 
 export function CookieNotice({ gaId }: { gaId?: string }) {
-  const [choice, setChoice] = useState<'accepted' | 'declined' | 'pending'>('accepted')
+  const [choice, setChoice] = useState<'accepted' | 'declined' | 'pending'>('declined')
 
   useEffect(() => {
     try {

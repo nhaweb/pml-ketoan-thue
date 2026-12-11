@@ -29,9 +29,10 @@ function sendEstimatorToLeadForm(payload: {
   sector: string
   invoices: number
   fee: number
+  isAccountingFee?: boolean
   summary: string
 }) {
-  window.dispatchEvent(new CustomEvent('antin:estimator', { detail: payload }))
+  window.dispatchEvent(new CustomEvent('pml:estimator', { detail: payload }))
   const formEl = document.getElementById('bao-gia')
   if (formEl) {
     formEl.scrollIntoView({ behavior: 'smooth' })
@@ -138,6 +139,7 @@ export function FeeCalculator() {
               sector,
               invoices,
               fee: price,
+              isAccountingFee: true,
               summary: `Ước tính phí kế toán: ${sector}, ${invoices} hóa đơn/tháng (~${formatMoney(price)})`,
             })
           }
@@ -320,14 +322,15 @@ export function CitVatCalculator() {
   const [mode, setMode] = useState<'cit' | 'vat'>('cit')
   const [rev, setRev] = useState(500_000_000)
   const [exp, setExp] = useState(380_000_000)
+  const [citRate, setCitRate] = useState('0.2')
   const [vatMethod, setVatMethod] = useState<'deduction' | 'direct'>('deduction')
   const [inputVat, setInputVat] = useState(22_000_000)
   const [vatRate, setVatRate] = useState('0.1')
   const [directRate, setDirectRate] = useState('0.01')
 
   const citResult = useMemo(
-    () => calculateCit({ revenue: rev, deductibleExpense: exp }),
-    [rev, exp],
+    () => calculateCit({ revenue: rev, deductibleExpense: exp, rate: Number(citRate) }),
+    [rev, exp, citRate],
   )
   const vatResult = useMemo(
     () =>
@@ -394,16 +397,33 @@ export function CitVatCalculator() {
               value={exp}
               onChange={setExp}
             />
+            <label className="form-label sm:col-span-2" htmlFor="cit-rate">
+              Thuế suất TNDN áp dụng
+              <select
+                id="cit-rate"
+                className="form-input"
+                value={citRate}
+                onChange={(e) => setCitRate(e.target.value)}
+              >
+                {CIT_RULES.rates.map((r) => (
+                  <option key={r.value} value={String(r.value)}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
           <div className="rounded-2xl bg-[#f2faf9] p-5" aria-live="polite">
-            <div className="flex items-center justify-between border-b border-teal-100 pb-3 text-xs">
+            <div className="flex items-center justify-between border-b border-teal-100 pb-3 text-[13px]">
               <span className="text-slate-700">Thu nhập chịu thuế tạm tính</span>
               <strong className="tabular-nums text-[#0B2545]">
                 {formatMoney(citResult.taxableProfit)}
               </strong>
             </div>
             <div className="flex items-center justify-between pt-3">
-              <span className="text-xs font-semibold text-slate-700">Thuế TNDN tạm tính (20%)</span>
+              <span className="text-sm font-semibold text-slate-700">
+                Thuế TNDN tạm tính ({Math.round(citResult.rate * 100)}%)
+              </span>
               <strong className="text-xl tabular-nums text-[#0F766E]">
                 {formatMoney(citResult.taxAmount)}
               </strong>
@@ -501,14 +521,18 @@ export function CitVatCalculator() {
   )
 }
 
-export function HkdCalculator({ enabled }: { enabled: boolean }) {
+export function HkdCalculator({ enabled = true }: { enabled?: boolean }) {
   const [annualRevenue, setAnnualRevenue] = useState(650_000_000)
+  const [annualExpense, setAnnualExpense] = useState(450_000_000)
   const [sectorKey, setSectorKey] = useState<string>(HKD_RULES_2026.sectorRates[0].key)
+  const [method, setMethod] = useState<'revenue_rate' | 'profit_15'>('revenue_rate')
 
   const result = useMemo(
-    () => calculateHkd2026({ annualRevenue, sectorKey }),
-    [annualRevenue, sectorKey],
+    () => calculateHkd2026({ annualRevenue, sectorKey, method, annualExpense }),
+    [annualRevenue, sectorKey, method, annualExpense],
   )
+
+  if (!enabled) return null
 
   return (
     <div className="tool-card">
@@ -517,68 +541,94 @@ export function HkdCalculator({ enabled }: { enabled: boolean }) {
           <Store size={20} />
         </span>
         <div>
-          <h3>Ước tính thuế Hộ kinh doanh (2026)</h3>
-          <p>Ngưỡng miễn thuế 500 triệu/năm · Cập nhật: {TAX_RULES_UPDATED_AT}</p>
+          <h3>Ước tính nghĩa vụ thuế Hộ kinh doanh (NĐ 68/2026)</h3>
+          <p>
+            Miễn thuế ≤ 500 triệu/năm từ 01/01/2026 · Cập nhật: {TAX_RULES_UPDATED_AT}
+          </p>
         </div>
       </div>
 
-      {!enabled ? (
-        <div className="mt-5 rounded-2xl border border-teal-200 bg-teal-50/70 p-5 text-xs leading-6 text-[#0B2545]">
-          <p className="font-bold">Công cụ ước tính thuế hộ kinh doanh sắp ra mắt</p>
-          <p className="mt-1 text-slate-700">
-            Ngưỡng miễn thuế {formatMoney(HKD_RULES_2026.annualExemptThreshold.amount)}/năm đã được áp dụng từ 2026. Để được tính chính xác theo ngành nghề và phương pháp kê khai, vui lòng{' '}
-            <a href="#bao-gia" className="font-bold text-[#0F766E] underline">
-              Nhận tư vấn
-            </a>
-            .
-          </p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <CurrencyInput
+          id="hkd-revenue"
+          label="Doanh thu dự kiến / năm (VNĐ)"
+          value={annualRevenue}
+          onChange={setAnnualRevenue}
+        />
+        <label className="form-label" htmlFor="hkd-method">
+          Phương pháp tính TNCN
+          <select
+            id="hkd-method"
+            className="form-input"
+            value={method}
+            onChange={(e) => setMethod(e.target.value as 'revenue_rate' | 'profit_15')}
+          >
+            <option value="revenue_rate">Tỷ lệ % trên phần doanh thu vượt 500tr</option>
+            <option value="profit_15">15% × (Doanh thu − Chi phí hợp lệ)</option>
+          </select>
+        </label>
+        {method === 'profit_15' && (
+          <CurrencyInput
+            id="hkd-expense"
+            label="Chi phí hợp lệ ước tính / năm (VNĐ)"
+            value={annualExpense}
+            onChange={setAnnualExpense}
+            className="sm:col-span-2"
+          />
+        )}
+        <label className="form-label sm:col-span-2" htmlFor="hkd-sector">
+          Nhóm ngành kinh doanh (xác định tỷ lệ GTGT &amp; TNCN)
+          <select
+            id="hkd-sector"
+            className="form-input"
+            value={sectorKey}
+            onChange={(e) => setSectorKey(e.target.value)}
+          >
+            {HKD_RULES_2026.sectorRates.map((s) => (
+              <option key={s.key} value={s.key}>
+                {s.label} ({Math.round(s.vatRate * 100)}% GTGT +{' '}
+                {Number((s.pitRate * 100).toFixed(1))}% TNCN)
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="mt-5 rounded-2xl bg-[#f2faf9] p-5" aria-live="polite">
+        <div className="grid gap-2 border-b border-teal-100 pb-3 text-[13px]">
+          <div className="flex items-center justify-between">
+            <span className="text-slate-700">Thuế GTGT (tính trên toàn bộ doanh thu khi &gt; 500tr)</span>
+            <strong className="tabular-nums text-[#0B2545]">
+              {formatMoney(result.estimatedVat)}
+            </strong>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-slate-700">
+              Thuế TNCN ({method === 'profit_15' ? '15% × lợi nhuận' : 'trên phần vượt 500tr'})
+            </span>
+            <strong className="tabular-nums text-[#0B2545]">
+              {formatMoney(result.estimatedPit)}
+            </strong>
+          </div>
         </div>
-      ) : (
-        <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <CurrencyInput
-              id="hkd-revenue"
-              label="Doanh thu dự kiến / năm (VNĐ)"
-              value={annualRevenue}
-              onChange={setAnnualRevenue}
-            />
-            <label className="form-label" htmlFor="hkd-sector">
-              Nhóm ngành kinh doanh
-              <select
-                id="hkd-sector"
-                className="form-input"
-                value={sectorKey}
-                onChange={(e) => setSectorKey(e.target.value)}
-              >
-                {HKD_RULES_2026.sectorRates.map((s) => (
-                  <option key={s.key} value={s.key}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="mt-5 rounded-2xl bg-[#f2faf9] p-5" aria-live="polite">
-            <div className="flex items-center justify-between border-b border-teal-100 pb-3 text-xs">
-              <span className="text-slate-700">Doanh thu vượt ngưỡng 500 triệu</span>
-              <strong className="tabular-nums text-[#0B2545]">
-                {formatMoney(result.taxableRevenue)}
-              </strong>
-            </div>
-            <div className="flex items-center justify-between pt-3">
-              <span className="text-xs font-semibold text-slate-700">
-                Tổng thuế ước tính (GTGT + TNCN)
-              </span>
-              <strong className="text-xl tabular-nums text-[#0F766E]">
-                {result.isExempt ? '0đ (Miễn thuế)' : formatMoney(result.totalEstimatedTax)}
-              </strong>
-            </div>
-          </div>
-          <p className="mt-3 text-[10px] leading-5 text-slate-600">
-            Ước tính tham khảo theo ngưỡng {formatMoney(result.exemptThreshold)}/năm; tỷ lệ chi tiết có thể thay đổi theo thông tư hướng dẫn chính thức.
+        <div className="flex items-center justify-between pt-3">
+          <span className="text-sm font-semibold text-slate-700">
+            Tổng thuế ước tính / năm
+          </span>
+          <strong className="text-xl tabular-nums text-[#0F766E]">
+            {result.isExempt ? '0đ (Thuộc diện miễn)' : formatMoney(result.totalEstimatedTax)}
+          </strong>
+        </div>
+        {result.requiresMandatoryEInvoice && (
+          <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[13px] font-semibold text-amber-900">
+            Lưu ý: Doanh thu ≥ 1 tỷ/năm bắt buộc sử dụng hóa đơn điện tử có mã hoặc từ máy tính tiền.
           </p>
-        </>
-      )}
+        )}
+      </div>
+
+      <p className="mt-3 text-[13px] leading-5 text-slate-600">
+        Căn cứ: {HKD_RULES_2026.annualExemptThreshold.source}. Hộ kinh doanh ≤ 500 triệu/năm vẫn thực hiện thông báo doanh thu năm chậm nhất 31/01 năm sau.
+      </p>
     </div>
   )
 }

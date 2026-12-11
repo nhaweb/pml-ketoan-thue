@@ -11,7 +11,7 @@ const structuredData = [
     '@type': 'AccountingService',
     name: site.brand,
     legalName: site.legalName.value,
-    taxID: site.taxCode.value,
+    ...(site.taxCode.show ? { taxID: site.taxCode.value } : {}),
     url: absoluteUrl('/'),
     logo: absoluteUrl('/icon.svg'),
     image: absoluteUrl('/opengraph-image'),
