@@ -51,15 +51,14 @@ const serviceIconMap = {
 function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#f6f9fc]" id="hero">
-      <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" />
-      <div className="pointer-events-none absolute -right-24 -top-24 size-[440px] rounded-full bg-teal-100/60 blur-3xl" />
-      <div className="relative mx-auto grid max-w-[1240px] items-start gap-8 px-5 py-9 md:px-6 md:py-14 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-14 lg:py-16">
-        <div className="lg:pt-5">
+      <div className="pointer-events-none absolute -right-24 -top-24 size-[440px] rounded-full bg-teal-100/45 blur-3xl" />
+      <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-8 px-5 py-9 md:px-6 md:py-14 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-14 lg:py-16">
+        <div className="min-w-0 lg:pt-5">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/85 px-3.5 py-2 text-[13px] font-bold text-[#0F766E]">
             <span className="size-1.5 rounded-full bg-[#0F766E]" />
             KẾ TOÁN THUẾ CHO DOANH NGHIỆP VIỆT
           </div>
-          <h1 className="max-w-[660px] text-[36px] font-extrabold leading-[1.12] tracking-[-.045em] text-[#0B2545] sm:text-5xl lg:text-[56px]">
+          <h1 className="max-w-[660px] text-4xl font-extrabold leading-[1.12] tracking-[-.045em] text-[#0B2545] sm:text-5xl lg:text-[56px]">
             Kế toán thuế trọn gói, <span className="text-[#0F766E]">vững tâm</span> phát triển doanh nghiệp.
           </h1>
           <p className="mt-4 max-w-[570px] text-[17px] leading-[1.65] text-slate-700">
@@ -110,7 +109,7 @@ function HeroSection() {
             </div>
           </div>
         </div>
-        <div className="relative">
+        <div className="relative min-w-0">
           <div className="absolute -right-3 -top-3 z-10 hidden rounded-xl border border-white bg-white px-3 py-2 shadow-lg shadow-slate-900/5 sm:block">
             <div className="flex items-center gap-2 text-xs font-bold text-[#0B2545]">
               <span className="grid size-8 place-items-center rounded-lg bg-teal-50 text-[#0F766E]">

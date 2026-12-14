@@ -37,7 +37,7 @@ export default async function HoSoListPage() {
                     <FolderOpen size={18} />
                   </span>
                   <div>
-                    <span className="text-[11px] font-bold text-[#0F766E]">{item.period}</span>
+                    <span className="text-[13px] font-bold text-[#0F766E]">{item.period}</span>
                     <h2 className="text-sm font-extrabold text-[#0B2545]">{item.title}</h2>
                     <p className="mt-1 text-xs text-slate-600">{item.companyName}</p>
                   </div>

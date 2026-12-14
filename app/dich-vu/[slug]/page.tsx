@@ -134,7 +134,7 @@ export default async function ServiceDetailPage({
                   <ol className="mt-3 grid gap-2 text-xs text-slate-700 sm:grid-cols-2">
                     {service.steps.map((step, i) => (
                       <li key={step} className="rounded-xl bg-slate-50 p-3">
-                        <span className="font-mono text-[10px] font-bold text-[#0F766E]">
+                        <span className="font-mono text-[13px] font-bold text-[#0F766E]">
                           BƯỚC {i + 1}
                         </span>
                         <p className="mt-1 font-semibold text-[#0B2545]">{step}</p>

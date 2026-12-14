@@ -76,7 +76,7 @@ export function PricingPageClient() {
               }`}
             >
               Theo năm{' '}
-              <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] text-amber-900">
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[13px] text-amber-900">
                 -{Math.round(planPeriodDiscount.yearly * 100)}%
               </span>
             </button>
@@ -94,7 +94,7 @@ export function PricingPageClient() {
               }`}
             >
               {plan.popular && (
-                <span className="absolute -top-3 left-6 rounded-full bg-[#0F766E] px-3 py-1 text-[10px] font-bold text-white">
+                <span className="absolute -top-3.5 left-6 rounded-full bg-[#0F766E] px-3 py-1 text-[13px] font-bold text-white">
                   PHỔ BIẾN NHẤT
                 </span>
               )}
@@ -278,7 +278,7 @@ export function PricingPageClient() {
               </li>
             ))}
           </ul>
-          <div className="mt-4 border-t border-slate-100 pt-3 text-[11px] text-slate-600">
+          <div className="mt-4 border-t border-slate-100 pt-3 text-[13px] text-slate-600">
             {paymentTerms.map((t) => (
               <p key={t}>{t}</p>
             ))}

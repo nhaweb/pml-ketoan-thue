@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T15:05:00.000Z",
+  "title": "Design System: PML Tax",
+  "extensions": {
+    "colorMeta": {
+      "primary-navy": {
+        "role": "primary",
+        "displayName": "Ledger Navy",
+        "canonical": "#0B2545",
+        "tonalRamp": ["#051120", "#081B33", "#0B2545", "#173752", "#2B5172", "#4E7494", "#89A6BF", "#E5EEF5"]
+      },
+      "trust-teal": {
+        "role": "accent",
+        "displayName": "Trust Teal",
+        "canonical": "#0F766E",
+        "tonalRamp": ["#083A36", "#0B534D", "#0F766E", "#148F85", "#2AA89E", "#5CC4BC", "#99F6E4", "#EFFAF8"]
+      },
+      "paper-mist": {
+        "role": "neutral",
+        "displayName": "Paper Mist",
+        "canonical": "#F6F9FC",
+        "tonalRamp": ["#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0", "#F6F9FC"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline (h1) only." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings across landing and subpages." },
+      "title": { "displayName": "Title", "purpose": "Card titles, calculator headings, form title." },
+      "body": { "displayName": "Body", "purpose": "Primary editorial and descriptive copy (17px)." },
+      "label": { "displayName": "Label", "purpose": "Form field labels (14px) and navigation items (15px)." },
+      "eyebrow": { "displayName": "Eyebrow", "purpose": "Uppercase section category kickers (13px min)." }
+    },
+    "shadows": [
+      { "name": "lead-form", "value": "0 24px 80px -42px rgba(11, 37, 69, 0.28)", "purpose": "Anchors the primary lead capture form in the hero." },
+      { "name": "tool-card", "value": "0 8px 30px -25px rgba(11, 37, 69, 0.2)", "purpose": "Subtle separation for calculator cards on Paper Mist." },
+      { "name": "header-scrolled", "value": "0 1px 0 0 rgb(15 23 42 / 0.08), 0 8px 24px -16px rgb(15 23 42 / 0.25)", "purpose": "Appears on sticky header when scrollY > 8." }
+    ],
+    "motion": [
+      { "name": "reveal-scroll", "value": "opacity .35s ease-out, transform .35s ease-out", "purpose": "Gentle 14px upward fade-in when sections enter viewport." },
+      { "name": "hero-drift", "value": "28s linear infinite", "purpose": "Slow ambient drift on hero background grid." },
+      { "name": "zalo-pulse", "value": "2.4s ease-in-out infinite", "purpose": "Subtle attention pulse on floating Zalo CTA." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary conversion CTA used for quote requests and form submission.",
+      "html": "<button class=\"ds-btn-primary\">Nhận báo giá <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: none; border-radius: 12px; background: #0F766E; color: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.16s ease; } .ds-btn-primary:hover { background: #115E59; } .ds-btn-primary:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action button for resets, secondary links, and phone/Zalo triggers.",
+      "html": "<button class=\"ds-btn-secondary\">Đặt lại</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #E2E8F0; border-radius: 12px; background: #FFFFFF; color: #0B2545; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease; } .ds-btn-secondary:hover { background: #F8FAFC; border-color: #CBD5E1; } .ds-btn-secondary:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; } .ds-btn-secondary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "16px accessible input field preventing iOS Safari auto-zoom, with explicit invalid state.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-name\">Họ và tên *</label><input id=\"ds-name\" class=\"ds-input\" placeholder=\"Nguyễn Minh Anh\" value=\"\" /></div>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Be Vietnam Pro', sans-serif; } .ds-label { color: #334155; font-size: 14px; font-weight: 700; } .ds-input { width: 100%; height: 46px; padding: 0 14px; border: 1px solid #CBD5E1; border-radius: 11px; background: #FFFFFF; color: #0B2545; font-size: 16px; transition: border-color 0.16s ease; } .ds-input:focus-visible { border-color: #0F766E; outline: 2px solid #0F766E; outline-offset: 2px; } .ds-input[aria-invalid='true'] { border-color: #B42318; background: #FEF2F2; }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "service-card",
+      "description": "Flat crisp service overview card with subtle hover lift and bottom price/action row.",
+      "html": "<article class=\"ds-service-card\"><div class=\"ds-icon-tile\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/></svg></div><h3 class=\"ds-card-title\">Kế toán thuế trọn gói</h3><p class=\"ds-card-desc\">Hạch toán chứng từ, kê khai thuế định kỳ và cập nhật tình hình kinh doanh minh bạch.</p><div class=\"ds-card-foot\"><strong class=\"ds-card-price\">Từ 500.000đ/tháng</strong><span class=\"ds-card-link\">Chi tiết →</span></div></article>",
+      "css": ".ds-service-card { border: 1px solid #E2E8F0; border-radius: 20px; background: #FFFFFF; padding: 22px; font-family: 'Be Vietnam Pro', sans-serif; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; } .ds-service-card:hover { transform: translateY(-3px); border-color: #99F6E4; box-shadow: 0 16px 35px -28px rgba(11,37,69,0.28); } .ds-icon-tile { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: #EFFAF8; color: #0F766E; } .ds-card-title { margin: 18px 0 0; color: #0B2545; font-size: 17px; font-weight: 700; } .ds-card-desc { margin: 8px 0 0; color: #475569; font-size: 14px; line-height: 1.6; } .ds-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 12px; border-top: 1px solid #F1F5F9; } .ds-card-price { color: #0F766E; font-size: 14px; font-weight: 700; } .ds-card-link { color: #0B2545; font-size: 13px; font-weight: 700; }"
+    },
+    {
+      "name": "Calculator Result Panel",
+      "kind": "custom",
+      "refersTo": "tool-card",
+      "description": "Ledger-tinted result summary box using tabular-nums for tax and fee calculators.",
+      "html": "<div class=\"ds-result-box\"><div class=\"ds-result-row\"><span>Thu nhập tính thuế</span><strong>9.625.000đ</strong></div><div class=\"ds-result-total\"><span>Thuế TNCN tạm tính</span><strong>481.250đ</strong></div></div>",
+      "css": ".ds-result-box { border-radius: 16px; background: #F2FAF9; padding: 20px; font-family: 'Be Vietnam Pro', sans-serif; font-variant-numeric: tabular-nums; } .ds-result-row { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #CCFBF1; font-size: 13px; color: #334155; } .ds-result-row strong { color: #0B2545; } .ds-result-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; font-size: 14px; font-weight: 600; color: #334155; } .ds-result-total strong { color: #0F766E; font-size: 20px; font-weight: 800; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Transparent Ledger",
+    "overview": "PML Tax được thiết kế như một cuốn sổ cái minh bạch: nơi mọi con số thuế, mức phí và cam kết hợp đồng đều hiện lên rõ ràng trên nền sáng thoáng đãng, không giấu sau lớp trang trí rườm rà. Cảm giác tổng thể là sự điềm tĩnh, chuẩn mực và có thẩm quyền của một đơn vị tư vấn tài chính — thuế, nhưng đủ gần gũi để chủ doanh nghiệp SME và hộ kinh doanh dễ dàng tự tính toán và ra quyết định.\n\nHệ thống kiên định với chế độ sáng (light mode), từ chối hoàn toàn các dải màu gradient AI tím/hồng, hiệu ứng kính mờ toàn trang (glassmorphism), hay việc dùng emoji thay thế cho icon nghiệp vụ. Mỗi thành phần đều ưu tiên khả năng đọc lướt nhanh trên màn hình di động (từ 360px trở lên) và sự chính xác của số liệu.",
+    "keyCharacteristics": [
+      "Bố cục xen kẽ nhịp nhàng giữa nền trắng tinh (#FFFFFF) và sương giấy nhạt (#F6F9FC).",
+      "Số liệu tiền tệ luôn căn thẳng cột (tabular-nums) và đặt trong khung kết quả xanh ngọc nhạt (#F2FAF9).",
+      "Tương tác tinh tế, tôn trọng prefers-reduced-motion và giữ vùng chạm tối thiểu 44px cho mọi thao tác."
+    ],
+    "rules": [
+      {
+        "name": "The One Teal Action Rule",
+        "body": "Trên mỗi màn hình, chỉ CTA chính (\"Nhận báo giá\" / \"Đăng ký tư vấn\") được tô nền đặc Trust Teal; các liên kết phụ và nút thứ cấp giữ nền trắng viền mảnh hoặc Ledger Navy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "Mọi giá trị tiền tệ (VNĐ), phần trăm thuế suất và bộ đếm ngày đến hạn bắt buộc bật tabular-nums để các cột số trong bảng và máy tính luôn thẳng hàng khi thay đổi giá trị.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do giữ nguyên chế độ sáng mặc định (#FFFFFF / #F6F9FC), wordmark pml. và cặp màu #0B2545 / #0F766E.",
+      "Do đặt cỡ chữ ô nhập ở mức 16px, nội dung chính 17px, nhãn 14px và mọi chữ phụ từ 13px trở lên.",
+      "Do sử dụng lucide-react đồng bộ cho mọi icon và bật tabular-nums cho mọi số tiền, phần trăm, đếm ngược.",
+      "Do hiển thị căn cứ pháp lý, ngày cập nhật và nhãn tham khảo rõ ràng dưới mỗi công cụ tính toán.",
+      "Do vô hiệu hóa mọi hiệu ứng chuyển động khi hệ thống bật prefers-reduced-motion: reduce."
+    ],
+    "donts": [
+      "Don't dùng cỡ chữ nhỏ hơn 13px ở bất kỳ nhãn, badge hay ghi chú chân trang nào.",
+      "Don't hardcode số liệu thuế, giá gói hoặc thông tin công ty trực tiếp trong JSX; mọi thay đổi phải đi qua content/*.ts và lib/tax/*.ts.",
+      "Don't dùng emoji thay cho icon hay thêm dải màu gradient tím/hồng trang trí.",
+      "Don't báo gửi form thành công khi chưa có kênh tiếp nhận thật phản hồi OK ở production.",
+      "Don't làm tràn chiều rộng màn hình mobile 360px–390px ở thanh điều hướng hoặc thanh CTA đáy."
+    ]
+  }
+}

@@ -25,7 +25,7 @@ export default function TinTucPage() {
             {ARTICLES.map((article) => (
               <article key={article.slug} className="service-card flex flex-col justify-between">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-[10px] font-bold text-[#0F766E]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-[13px] font-bold text-[#0F766E]">
                     <BookOpen size={12} /> {article.category}
                   </span>
                   <h2 className="mt-4 text-base font-extrabold text-[#0B2545]">{article.title}</h2>

@@ -37,7 +37,7 @@ export default function VeChungToiPage() {
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   {stats.map((st) => (
                     <div key={st.label} className="rounded-2xl bg-[#f2faf9] p-4">
-                      <span className="text-[11px] font-semibold text-slate-600">{st.label}</span>
+                      <span className="text-[13px] font-semibold text-slate-600">{st.label}</span>
                       <strong className="mt-1 block text-base font-extrabold text-[#0F766E]">
                         {st.value}
                       </strong>
@@ -81,7 +81,7 @@ export default function VeChungToiPage() {
                 {team.map((member) => (
                   <article key={member.name} className="rounded-2xl border border-slate-200 bg-white p-5">
                     {!member.verified && (
-                      <span className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                      <span className="mb-2 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[13px] font-bold text-amber-900">
                         Placeholder (dev)
                       </span>
                     )}
@@ -111,7 +111,7 @@ export default function VeChungToiPage() {
                 {certs.map((cert) => (
                   <div key={cert.title} className="rounded-2xl border border-slate-200 bg-white p-5">
                     {!cert.verified && (
-                      <span className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                      <span className="mb-2 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[13px] font-bold text-amber-900">
                         Placeholder (dev)
                       </span>
                     )}

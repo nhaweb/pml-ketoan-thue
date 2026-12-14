@@ -65,7 +65,7 @@ export default function CamKetPage() {
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {workflowSteps.map(([num, title, desc]) => (
                 <div key={num} className="rounded-2xl bg-slate-50 p-4">
-                  <span className="font-mono text-[11px] font-bold text-[#0F766E]">BƯỚC {num}</span>
+                  <span className="font-mono text-[13px] font-bold text-[#0F766E]">BƯỚC {num}</span>
                   <h3 className="mt-2 text-sm font-extrabold text-[#0B2545]">{title}</h3>
                   <p className="mt-1 text-xs leading-5 text-slate-600">{desc}</p>
                 </div>

@@ -3,7 +3,7 @@ import type { Lead } from '@/lib/types'
 export async function sendLeadToResend(lead: Lead): Promise<{ ok: boolean; driver: 'resend' }> {
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.LEADS_NOTIFY_TO
-  const from = process.env.LEADS_FROM || 'An Tin Tax <onboarding@resend.dev>'
+  const from = process.env.LEADS_FROM || 'PML Tax <onboarding@resend.dev>'
 
   if (!apiKey || !to) {
     throw new Error('Missing RESEND_API_KEY or LEADS_NOTIFY_TO')
@@ -18,7 +18,7 @@ export async function sendLeadToResend(lead: Lead): Promise<{ ok: boolean; drive
     body: JSON.stringify({
       from,
       to: [to],
-      subject: `[An Tín Tax] Yêu cầu tư vấn mới: ${lead.service}`,
+      subject: `[PML Tax] Yêu cầu tư vấn mới: ${lead.service}`,
       text: [
         `Họ tên: ${lead.fullName}`,
         `SĐT/Zalo: ${lead.phone}`,

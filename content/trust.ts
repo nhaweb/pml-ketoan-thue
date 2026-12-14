@@ -29,7 +29,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Trần Hoàng Minh',
     role: 'Giám đốc · Công ty TNHH Thương mại Minh Phát',
     quote:
-      'Trước đây mỗi kỳ quyết toán chúng tôi đều bị động chứng từ. Từ khi bàn giao cho An Tín, lịch nhắc tờ khai và đối chiếu hóa đơn đầu vào rất rõ ràng.',
+      'Trước đây mỗi kỳ quyết toán chúng tôi đều bị động chứng từ. Từ khi bàn giao cho PML, lịch nhắc tờ khai và đối chiếu hóa đơn đầu vào rất rõ ràng.',
     publishConsent: true,
   },
   {

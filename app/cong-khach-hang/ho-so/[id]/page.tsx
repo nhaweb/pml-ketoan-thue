@@ -52,12 +52,12 @@ export default async function HoSoDetailPage({
             <div className="mt-6 grid gap-3 sm:grid-cols-4">
               {item.steps.map((step) => (
                 <div key={step.key} className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F766E]">
+                  <span className="inline-flex items-center gap-1 text-[13px] font-bold text-[#0F766E]">
                     {step.doneAt ? <CheckCircle2 size={14} /> : <Clock3 size={14} className="text-amber-700" />}
                     {step.doneAt ? 'Hoàn thành' : 'Đang thực hiện'}
                   </span>
-                  <p className="mt-1 text-xs font-bold text-[#0B2545]">{step.label}</p>
-                  {step.doneAt && <p className="mt-0.5 text-[10px] text-slate-500">{step.doneAt}</p>}
+                  <p className="mt-1 text-sm font-bold text-[#0B2545]">{step.label}</p>
+                  {step.doneAt && <p className="mt-0.5 text-[13px] text-slate-500">{step.doneAt}</p>}
                 </div>
               ))}
             </div>
@@ -75,7 +75,7 @@ export default async function HoSoDetailPage({
                     className="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs"
                   >
                     <span className="font-semibold text-[#0B2545]">{doc.name}</span>
-                    <span className="text-[11px] text-slate-500">{doc.uploadedAt}</span>
+                    <span className="text-[13px] text-slate-500">{doc.uploadedAt}</span>
                   </li>
                 ))}
               </ul>
@@ -93,15 +93,15 @@ export default async function HoSoDetailPage({
                     <div key={tk.id} className="rounded-2xl border border-slate-200 p-3.5">
                       <div className="flex items-center justify-between gap-2">
                         <strong className="text-xs text-[#0B2545]">{tk.subject}</strong>
-                        <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-[#0F766E]">
+                        <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[13px] font-bold text-[#0F766E]">
                           {tk.status}
                         </span>
                       </div>
                       <div className="mt-2 space-y-2">
                         {tk.messages.map((m, idx) => (
-                          <div key={idx} className="rounded-xl bg-slate-50 p-2.5 text-[11px]">
+                          <div key={idx} className="rounded-xl bg-slate-50 p-2.5 text-[13px]">
                             <strong className="text-[#0B2545]">
-                              {m.from === 'staff' ? 'Chuyên viên An Tín' : 'Khách hàng'}
+                              {m.from === 'staff' ? 'Chuyên viên PML' : 'Khách hàng'}
                             </strong>{' '}
                             <span className="text-slate-400">· {m.at}</span>
                             <p className="mt-1 text-slate-700">{m.text}</p>
